@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Challenge 🎂</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 126, 155, 0.55),
+            transparent 28%
+        ),
+        radial-gradient(
+            circle at 85% 15%,
+            rgba(255, 210, 92, 0.45),
+            transparent 25%
+        ),
+        radial-gradient(
+            circle at 80% 85%,
+            rgba(132, 104, 220, 0.45),
+            transparent 30%
+        ),
+        linear-gradient(
+            135deg,
+            #fff0e8,
+            #f5e8ff 50%,
+            #e5f5ff
+        );
+
+    color: #38243d;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 18px;
+
+    overflow-x: hidden;
+}
+
+
+/* ========================= */
+/* FLOATING SPARKLES */
+/* ========================= */
+
+.spark {
+    position: fixed;
+    font-size: 20px;
+    opacity: 0.7;
+
+    animation:
+        floatSpark 4s ease-in-out infinite;
+
+    pointer-events: none;
+}
+
+.spark:nth-child(1) {
+    top: 12%;
+    left: 10%;
+}
+
+.spark:nth-child(2) {
+    top: 20%;
+    right: 12%;
+
+    animation-delay: 1s;
+}
+
+.spark:nth-child(3) {
+    bottom: 18%;
+    left: 15%;
+
+    animation-delay: 2s;
+}
+
+.spark:nth-child(4) {
+    bottom: 12%;
+    right: 14%;
+
+    animation-delay: 0.5s;
+}
+
+
+@keyframes floatSpark {
+
+    0%, 100% {
+        transform:
+            translateY(0)
+            rotate(0deg);
+    }
+
+    50% {
+        transform:
+            translateY(-12px)
+            rotate(15deg);
+    }
+
+}
+
+
+/* ========================= */
+/* MAIN CARD */
+/* ========================= */
+
+.quiz-container {
+
+    width: 100%;
+    max-width: 650px;
+
+    background:
+        rgba(255, 255, 255, 0.82);
+
+    backdrop-filter: blur(14px);
+
+    border-radius: 28px;
+
+    padding: 42px 42px 38px;
+
+    box-shadow:
+        0 20px 55px rgba(76, 39, 84, 0.18),
+        0 5px 18px rgba(76, 39, 84, 0.08);
+
+    border:
+        1px solid rgba(255, 255, 255, 0.8);
+
+    position: relative;
+
+    z-index: 2;
+}
+
+
+/* ========================= */
+/* SCREEN ANIMATION */
+/* ========================= */
+
+.screen {
+    animation: fadeIn 0.35s ease;
+}
+
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+
+/* ========================= */
+/* INTRO */
+/* ========================= */
+
+.intro-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+
+.intro-title {
+
+    font-size: 30px;
+
+    color: #42234b;
+
+    margin-bottom: 15px;
+}
+
+
+.intro-text {
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    color: #735c75;
+
+    margin-bottom: 28px;
+}
+
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.continue-btn {
+
+    width: 100%;
+
+    border: none;
+
+    background:
+        linear-gradient(
+            135deg,
+            #482653,
+            #70375f
+        );
+
+    color: white;
+
+    padding: 15px 28px;
+
+    border-radius: 14px;
+
+    font-size: 15px;
+
+    font-family: inherit;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 8px 20px rgba(65, 34, 76, 0.25);
+
+    transition: all 0.2s ease;
+}
+
+
+.continue-btn:hover {
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 12px 25px rgba(65, 34, 76, 0.3);
+}
+
+
+.continue-btn:active {
+
+    transform: scale(0.98);
+}
+
+
+/* ========================= */
+/* QUESTIONS */
+/* ========================= */
+
+.question-number {
+
+    font-size: 12px;
+
+    font-weight: bold;
+
+    color: #b05278;
+
+    letter-spacing: 1.5px;
+
+    margin-bottom: 10px;
+}
+
+
+.question {
+
+    font-size: 23px;
+
+    line-height: 1.4;
+
+    font-weight: bold;
+
+    margin-bottom: 24px;
+}
+
+
+/* ========================= */
+/* ANSWERS */
+/* ========================= */
+
+.answers {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 12px;
+}
+
+
+.answer-btn {
+
+    width: 100%;
+
+    border:
+        2px solid #ead9e9;
+
+    background:
+        rgba(255, 255, 255, 0.85);
+
+    color: #452b49;
+
+    padding: 16px 18px;
+
+    border-radius: 15px;
+
+    font-size: 16px;
+
+    font-family: inherit;
+
+    text-align: left;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+
+.answer-btn:hover {
+
+    transform: translateY(-2px);
+
+    border-color: #b85c83;
+
+    background: #fff7fb;
+
+    box-shadow:
+        0 7px 18px rgba(113, 48, 87, 0.12);
+}
+
+
+.answer-btn:active {
+
+    transform: scale(0.98);
+}
+
+
+/* ========================= */
+/* PROGRESS */
+/* ========================= */
+
+.progress {
+
+    margin-top: 28px;
+
+    font-size: 12px;
+
+    color: #987e99;
+
+    text-align: right;
+}
+
+
+/* ========================= */
+/* REACTION SCREENS */
+/* ========================= */
+
+.reaction-screen {
+
+    display: none;
+
+    text-align: center;
+
+    animation:
+        fadeIn 0.4s ease;
+}
+
+
+.reaction-icon {
+
+    font-size: 50px;
+
+    margin-bottom: 15px;
+}
+
+
+.reaction-title {
+
+    font-size: 29px;
+
+    color: #42234b;
+
+    margin-bottom: 15px;
+}
+
+
+.reaction-text {
+
+    font-size: 17px;
+
+    line-height: 1.65;
+
+    color: #735c75;
+
+    margin-bottom: 28px;
+}
+
+
+.reaction-highlight {
+
+    color: #8a4161;
+
+    font-weight: bold;
+}
+
+
+/* ========================= */
+/* FINAL SCREEN */
+/* ========================= */
+
+.final-screen {
+
+    display: none;
+
+    text-align: center;
+
+    animation:
+        fadeIn 0.4s ease;
+}
+
+
+.final-icon {
+
+    font-size: 48px;
+
+    margin-bottom: 15px;
+}
+
+
+.final-title {
+
+    font-size: 30px;
+
+    color: #42234b;
+
+    margin-bottom: 15px;
+}
+
+
+.final-text {
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    color: #735c75;
+
+    margin-bottom: 25px;
+}
+
+
+/* ========================= */
+/* COMPLETE SCREEN */
+/* ========================= */
+
+.complete-screen {
+
+    display: none;
+
+    text-align: left;
+
+    animation:
+        fadeIn 0.4s ease;
+}
+
+
+.complete-heading {
+
+    text-align: center;
+}
+
+
+.complete-heading h2 {
+
+    font-size: 32px;
+
+    color: #42234b;
+
+    margin-bottom: 12px;
+}
+
+
+.complete-heading p {
+
+    color: #735c75;
+
+    line-height: 1.6;
+
+    margin-bottom: 25px;
+}
+
+
+/* ========================= */
+/* CLUE */
+/* ========================= */
+
+.clue-title {
+
+    text-align: center;
+
+    color: #8a4161;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    margin-bottom: 16px;
+}
+
+
+.instruction-box {
+
+    background: #fff8f3;
+
+    border:
+        1px dashed #d39a8b;
+
+    border-radius: 18px;
+
+    padding: 22px;
+
+    margin-top: 20px;
+
+    text-align: center;
+}
+
+
+.quote {
+
+    font-weight: bold;
+
+    font-size: 18px;
+
+    color: #8a4161;
+
+    margin: 15px 0;
+}
+
+
+.go-text {
+
+    font-size: 16px;
+
+    line-height: 1.6;
+
+    color: #5e4961;
+}
+
+
+.warning {
+
+    margin-top: 18px;
+
+    font-size: 13px;
+
+    color: #967e96;
+
+    text-align: center;
+}
+
+
+/* ========================= */
+/* MOBILE */
+/* ========================= */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 18px 12px;
+    }
+
+    .quiz-container {
+        padding: 30px 22px;
+        border-radius: 22px;
+    }
+
+    .question {
+        font-size: 20px;
+    }
+
+    .answer-btn {
+        font-size: 15px;
+        padding: 15px;
+    }
+
+    .complete-heading h2 {
+        font-size: 27px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ========================= -->
+<!-- BACKGROUND SPARKLES -->
+<!-- ========================= -->
+
+<div class="spark">✦</div>
+<div class="spark">✧</div>
+<div class="spark">✦</div>
+<div class="spark">✧</div>
+
+
+<div class="quiz-container">
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 1 — IDENTITY -->
+    <!-- ========================= -->
+
+    <div
+        class="screen"
+        id="nameScreen"
+    >
+
+        <div class="intro-icon">
+            🎂
+        </div>
+
+
+        <div class="intro-title">
+            Heyy! 👋
+        </div>
+
+
+        <div class="intro-text">
+
+            Before we begin your
+            <strong>Birthday Challenge</strong>,<br>
+
+            we need to verify one small thing...
+
+        </div>
+
+
+        <div class="question">
+
+            Are you Rakesh? 👀
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="saveName()"
+        >
+
+            YES, THAT'S ME →
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- SCREEN 2 — VERIFICATION -->
+    <!-- ========================= -->
+
+    <div
+        class="screen"
+        id="welcomeScreen"
+        style="display:none;"
+    >
+
+        <div class="intro-icon">
+            👋
+        </div>
+
+
+        <div class="intro-title">
+
+            Hey, Rakesh!
+
+        </div>
+
+
+        <div class="intro-text">
+
+            <strong>
+                Let's verify if you're really Rakesh.
+            </strong> 👀
+
+            <br><br>
+
+            3 questions.<br>
+
+            Let's see how this goes...
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="startChallenge()"
+        >
+
+            LET'S BEGIN →
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- QUESTION 1 -->
+    <!-- ========================= -->
+
+    <div
+        class="screen"
+        id="question1"
+        style="display:none;"
+    >
+
+        <div class="question-number">
+
+            QUESTION 01 / 03
+
+        </div>
+
+
+        <div class="question">
+
+            Which one of these is most likely
+            to describe you?
+
+        </div>
+
+
+        <div class="answers">
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(1)"
+            >
+
+                A. Has their life together
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(1)"
+            >
+
+                B. Has a plan
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(1)"
+            >
+
+                C. Has a backup plan
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(1)"
+            >
+
+                D. We'll figure it out when we get there
+
+            </button>
+
+
+        </div>
+
+
+        <div class="progress">
+
+            01 / 03
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- REACTION 1 -->
+    <!-- ========================= -->
+
+    <div
+        class="reaction-screen"
+        id="reaction1"
+    >
+
+        <div class="reaction-icon">
+            😂
+        </div>
+
+
+        <div class="reaction-title">
+
+            Yesss.
+
+        </div>
+
+
+        <div class="reaction-text">
+
+            <span class="reaction-highlight">
+
+                "We'll figure it out when we get there"
+
+            </span>
+
+            kinda person! 😂
+
+            <br><br>
+
+            Honestly... that checks out. 😌
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="goToQuestion(2)"
+        >
+
+            NEXT →
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- QUESTION 2 -->
+    <!-- ========================= -->
+
+    <div
+        class="screen"
+        id="question2"
+        style="display:none;"
+    >
+
+        <div class="question-number">
+
+            QUESTION 02 / 03
+
+        </div>
+
+
+        <div class="question">
+
+            Name the staff member who has made it
+            her personal mission to check everyone's
+            dress code, haircut and shoes.
+
+        </div>
+
+
+        <p
+            style="
+                color:#806580;
+                font-size:14px;
+                margin-bottom:22px;
+            "
+        >
+
+            Hint: We were both enrolled under
+            the same faculty.
+
+        </p>
+
+
+        <div class="answers">
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(2)"
+            >
+
+                A. Sharmila Mam
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(2)"
+            >
+
+                B. Sowmia Mam
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(2)"
+            >
+
+                C. Sravya Mam
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(2)"
+            >
+
+                D. Banupriya Mam
+
+            </button>
+
+
+        </div>
+
+
+        <div class="progress">
+
+            02 / 03
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- REACTION 2 -->
+    <!-- ========================= -->
+
+    <div
+        class="reaction-screen"
+        id="reaction2"
+    >
+
+        <div class="reaction-icon">
+            😭
+        </div>
+
+
+        <div class="reaction-title">
+
+            OH GOD.
+
+        </div>
+
+
+        <div class="reaction-text">
+
+            She was
+
+            <span class="reaction-highlight">
+
+                such a nuisance.
+
+            </span>
+
+            💀
+
+            <br><br>
+
+            Dress code. Haircut. Shoes.
+
+            <br>
+
+            She really had priorities. 😭
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="goToQuestion(3)"
+        >
+
+            NEXT →
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- QUESTION 3 -->
+    <!-- ========================= -->
+
+    <div
+        class="screen"
+        id="question3"
+        style="display:none;"
+    >
+
+        <div class="question-number">
+
+            QUESTION 03 / 03
+
+        </div>
+
+
+        <div class="question">
+
+            In which term did you write an exam
+            for only 2 credits because the other
+            two subjects were withdrawn due to
+            attendance shortage caused by not
+            getting CIA OD?
+
+        </div>
+
+
+        <div class="answers">
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(3)"
+            >
+
+                A. First Term
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(3)"
+            >
+
+                B. Second Term
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(3)"
+            >
+
+                C. Third Term
+
+            </button>
+
+
+            <button
+                class="answer-btn"
+                onclick="showReaction(3)"
+            >
+
+                D. Fourth Term
+
+            </button>
+
+
+        </div>
+
+
+        <div class="progress">
+
+            03 / 03
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- REACTION 3 -->
+    <!-- ========================= -->
+
+    <div
+        class="reaction-screen"
+        id="reaction3"
+    >
+
+        <div class="reaction-icon">
+            🫠
+        </div>
+
+
+        <div class="reaction-title">
+
+            BROOO. 😭
+
+        </div>
+
+
+        <div class="reaction-text">
+
+            That withdrawal was
+
+            <span class="reaction-highlight">
+
+                absolute cruelty.
+
+            </span>
+
+            <br><br>
+
+            Two subjects gone just like that. 🫠
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="showFinal()"
+        >
+
+            NEXT →
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- FINAL VERIFICATION -->
+    <!-- ========================= -->
+
+    <div
+        class="final-screen"
+        id="finalScreen"
+    >
+
+        <div class="final-icon">
+            ⚠️
+        </div>
+
+
+        <div class="final-title">
+
+            FINAL VERIFICATION
+
+        </div>
+
+
+        <div class="final-text">
+
+            Are you prepared to accept whatever
+            consequences come with completing this level?
+
+        </div>
+
+
+        <button
+            class="continue-btn"
+            onclick="completeLevel()"
+        >
+
+            YES, LET'S DO THIS →
+
+        </button>
+
+    </div>
+
+
+
+    <!-- ========================= -->
+    <!-- LEVEL COMPLETE -->
+    <!-- ========================= -->
+
+    <div
+        class="complete-screen"
+        id="completeScreen"
+    >
+
+
+        <div class="complete-heading">
+
+
+            <div
+                style="
+                    font-size:45px;
+                    margin-bottom:10px;
+                "
+            >
+
+                🔓
+
+            </div>
+
+
+            <h2>
+
+                LEVEL 01 COMPLETE
+
+            </h2>
+
+
+            <p>
+
+                Your answers have been verified.<br>
+
+                Your reward has been approved
+                for further processing.
+
+            </p>
+
+
+        </div>
+
+
+
+        <div class="instruction-box">
+
+
+            <div class="clue-title">
+
+                🗝️ Here's your clue
+
+            </div>
+
+
+            <div class="go-text">
+
+                When I invited you to my event,
+                you said:
+
+            </div>
+
+
+            <div class="quote">
+
+                “Naanum en frnd ______ um varom.”
+
+            </div>
+
+
+            <div class="go-text">
+
+                Go find that friend and say:
+
+            </div>
+
+
+            <div class="quote">
+
+                “Level 1 completed.”
+
+            </div>
+
+
+            <div class="go-text">
+
+                He has your next clue. 👀
+
+            </div>
+
+
+        </div>
+
+
+        <div class="warning">
+
+            Do not skip this step. 😌
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* ========================= */
+/* IDENTITY CHECK */
+/* ========================= */
+
+function saveName() {
+
+    document.getElementById("nameScreen").style.display = "none";
+
+    document.getElementById("welcomeScreen").style.display = "block";
+
+}
+
+
+
+/* ========================= */
+/* START CHALLENGE */
+/* ========================= */
+
+function startChallenge() {
+
+    document.getElementById("welcomeScreen").style.display = "none";
+
+    document.getElementById("question1").style.display = "block";
+
+}
+
+
+
+/* ========================= */
+/* SHOW REACTION */
+/* ========================= */
+
+function showReaction(questionNumber) {
+
+    document.getElementById(
+        "question" + questionNumber
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "reaction" + questionNumber
+    ).style.display = "block";
+
+}
+
+
+
+/* ========================= */
+/* NEXT QUESTION */
+/* ========================= */
+
+function goToQuestion(questionNumber) {
+
+    document.getElementById(
+        "reaction" + (questionNumber - 1)
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "question" + questionNumber
+    ).style.display = "block";
+
+}
+
+
+
+/* ========================= */
+/* FINAL VERIFICATION */
+/* ========================= */
+
+function showFinal() {
+
+    document.getElementById(
+        "reaction3"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "finalScreen"
+    ).style.display = "block";
+
+}
+
+
+
+/* ========================= */
+/* COMPLETE LEVEL */
+/* ========================= */
+
+function completeLevel() {
+
+    document.getElementById(
+        "finalScreen"
+    ).style.display = "none";
+
+
+    document.getElementById(
+        "completeScreen"
+    ).style.display = "block";
+
+}
+
+
+</script>
+
+</body>
+</html>
